@@ -1,6 +1,12 @@
 import type { Metadata } from 'next';
 import Providers from './providers';
 import '../styles/global.scss';
+import { Manrope } from 'next/font/google';
+
+const manrope = Manrope({
+  subsets: ['latin'],
+  weight: ['200', '300', '400', '500', '600', '700', '800'],
+});
 
 export const metadata: Metadata = {
   title: 'ElevestIQ',
@@ -14,19 +20,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin="anonymous"
-        />
-        <link
-          rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap"
-        />
-      </head>
-      <body>
+      <body className={manrope.className}>
         <Providers>{children}</Providers>
       </body>
     </html>

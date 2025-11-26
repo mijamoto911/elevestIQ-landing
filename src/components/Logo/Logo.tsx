@@ -1,5 +1,11 @@
+import Link from 'next/link';
+
 export default function Logo() {
   return (
-    <a href="/" className="logo">Elevest<span>IQ</span></a>
-  )
+    <Link href="/" className="logo" aria-label="ElevestIQ home">
+      Elevest<span>IQ</span>
+      <span className="logo__mark" />
+      <span className="logo__text">ElevestIQ</span>
+    </Link>
+  );
 }
