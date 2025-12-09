@@ -50,7 +50,6 @@ export default function SignUpPage() {
         throw new Error(msg);
       }
 
-      // 2) логін без редіректу
       const res = await signIn('credentials', {
         email: payload.email,
         password: payload.password,
@@ -61,7 +60,6 @@ export default function SignUpPage() {
         throw new Error('Invalid email or password');
       }
 
-      // 3) редірект за роллю
       router.push(role === 'STARTUP' ? '/startup' : '/investor');
     } catch (e: unknown) {
       const msg =
